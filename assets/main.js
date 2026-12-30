@@ -28,13 +28,15 @@
       if (document.startViewTransition && !reduce) {
         var rad = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
         try {
+          root.classList.add('theme-vt');
           var vt = document.startViewTransition(function () { applyTheme(next); });
           vt.ready.then(function () {
             root.animate({ clipPath: ['circle(0px at ' + x + 'px ' + y + 'px)', 'circle(' + rad + 'px at ' + x + 'px ' + y + 'px)'] },
               { duration: 750, easing: 'cubic-bezier(.4,0,.2,1)', pseudoElement: '::view-transition-new(root)' });
           }, function () {});
+          vt.finished.finally(function () { root.classList.remove('theme-vt'); });
           return;
-        } catch (e) {}
+        } catch (e) { root.classList.remove('theme-vt'); }
       }
       if (!reduce) { root.classList.add('theming'); setTimeout(function () { root.classList.remove('theming'); }, 700); }
       applyTheme(next);
@@ -374,5 +376,46 @@
         });
       });
     });
+  }
+
+  /* smooth page transition out for internal navigation + bfcache safety */
+  window.addEventListener('pageshow', function () { root.classList.remove('leaving'); });
+  if (!reduce) {
+    document.addEventListener('click', function (e) {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      var a = e.target.closest ? e.target.closest('a[href]') : null;
+      if (!a || a.target === '_blank' || a.hasAttribute('download')) return;
+      var raw = a.getAttribute('href');
+      if (!raw || raw.charAt(0) === '#' || raw.indexOf('mailto:') === 0 || raw.indexOf('tel:') === 0) return;
+      var dest;
+      try { dest = new URL(a.href, window.location.href); } catch (err) { return; }
+      if (dest.origin !== window.location.origin) return;
+      if (dest.pathname === window.location.pathname && dest.search === window.location.search) return;
+      e.preventDefault();
+      closeMenu();
+      root.classList.add('leaving');
+      setTimeout(function () { window.location.href = dest.href; }, 210);
+    });
+  }
+
+  /* generic data-copy buttons (Research & Experience pages) */
+  document.querySelectorAll('[data-copy]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var val = btn.getAttribute('data-copy');
+      if (!val) return;
+      var orig = btn.textContent;
+      var done = function () { btn.textContent = 'Copied'; setTimeout(function () { btn.textContent = orig; }, 1800); };
+      try { navigator.clipboard.writeText(val).then(done, done); } catch (e) { done(); }
+    });
+  });
+
+  /* Optional analytics: paste your awaiss.com Microsoft Clarity project ID below to enable */
+  var CLARITY_ID = '101bbcajd2x';
+  if (CLARITY_ID) {
+    (function (c, l, a, r, i, t, y) {
+      c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); };
+      t = l.createElement(r); t.async = 1; t.src = 'https://www.clarity.ms/tag/' + i;
+      y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
+    })(window, document, 'clarity', 'script', CLARITY_ID);
   }
 })();
