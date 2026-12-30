@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Projects — Awais Tariq</title>
+<meta name="description" content="Engineering projects by Muhammad Awais Tariq: Master Deutsch, Smart Irrigation IoT testbed, Plant Leaf Disease Detection, Breaking Into IoT, Enterprise CRM and ZDF Dual Subtitles.">
+<link rel="canonical" href="https://awaiss.com/projects/">
+<meta property="og:title" content="Projects — Awais Tariq">
+<meta property="og:description" content="Engineering projects by Muhammad Awais Tariq: Master Deutsch, Smart Irrigation IoT testbed, Plant Leaf Disease Detection, Breaking Into IoT, Enterprise CRM and ZDF Dual Subtitles.">
+<meta property="og:url" content="https://awaiss.com/projects/">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+
+<div id="progress" aria-hidden="true"></div>
+
+<div id="full">
+  <header class="top">
+    <div class="in">
+      <a class="brand" href="../">Awais</a>
+      <span class="mono clock">Lahore <b id="clock">--:--</b></span>
+      <nav class="actions" aria-label="Primary navigation">
+        <a class="hide-s" href="../projects/" aria-current="page">Projects</a>
+        <a class="hide-s" href="../research/">Research</a>
+        <a class="hide-s" href="../experience/">Experience</a>
+        <a class="hide-s" href="../#contact">Contact</a>
+        <button class="icon-btn theme-toggle" type="button" aria-label="Switch colour theme"></button>
+        <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="page-hero" data-quip="Real apps, real hardware.">
+      <div class="in">
+        <span class="mono kicker">Engineering &amp; Shipped Work</span>
+        <h2 class="giant" data-fit>Projects</h2>
+        <p class="lead">Selected systems built across mobile apps, embedded IoT testbeds, deep learning, full-stack enterprise web and browser tooling.</p>
+        <div class="filters" role="group" aria-label="Filter projects by category">
+          <button class="filter-btn active" type="button" data-filter="all" aria-pressed="true">All (7)</button>
+          <button class="filter-btn" type="button" data-filter="embedded" aria-pressed="false">Embedded &amp; IoT</button>
+          <button class="filter-btn" type="button" data-filter="ai" aria-pressed="false">AI &amp; ML</button>
+          <button class="filter-btn" type="button" data-filter="software" aria-pressed="false">Mobile &amp; Web</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" style="padding-top: 0" data-quip="Filter by stack or scroll through.">
+      <div class="in">
+        <div class="work-list" style="margin-top: 0">
+          <article class="work-item" data-cat="ai software">
+            <span class="mono idx">01</span>
+            <h3>Master Deutsch</h3>
+            <div class="meta"><span class="mono">Mobile &middot; AI</span><span class="mono">2026 &ndash; now</span></div>
+            <div class="body">
+              <p>A production Android and Flutter application for learning German, built solo as my Final Year Project (graded A in both semesters). Integrates Gemini and OpenAI APIs for adaptive tutoring conversations and interactive lessons, paired with spaced-repetition scheduling and an offline-first SQLite database that syncs with Firebase once connectivity returns.</p>
+              <ul class="chips"><li>Flutter</li><li>Dart</li><li>Android</li><li>Firebase</li><li>SQLite</li><li>OpenAI API</li><li>Gemini API</li></ul>
+            </div>
+          </article>
+
+          <article class="work-item" data-cat="embedded ai">
+            <span class="mono idx">02</span>
+            <h3>Smart Irrigation</h3>
+            <div class="meta"><span class="mono">Embedded &middot; Research</span><span class="mono">2026 &ndash; now</span></div>
+            <div class="body">
+              <p>End-to-end precision agriculture and smart drip irrigation testbed developed as a funded UCP Research Associate under Dr. Kashif Nasr. Low-power nodes interface RS485/Modbus soil NPK, capacitive moisture and micro-climate sensors across ESP32, STM32, Arduino Edge and Jetson Nano, streaming telemetry via MQTT/HTTP and Firebase to a native Android visualization app with closed-loop solenoid-valve control. Benchmarked Random Forest, Gradient Boosting, XGBoost and LSTM for forecasting and silent-fault detection (manuscript under review at IEEE Sensors Journal).</p>
+              <ul class="chips"><li>ESP32</li><li>STM32</li><li>Arduino Edge</li><li>Jetson Nano</li><li>RS485/Modbus</li><li>MQTT</li><li>Native Android</li><li>XGBoost</li><li>LSTM</li></ul>
+              <div class="work-links"><a href="../research/">Read manuscript details &rarr;</a></div>
+            </div>
+          </article>
+
+          <article class="work-item" data-cat="ai">
+            <span class="mono idx">03</span>
+            <h3>Plant Leaf Disease Detection</h3>
+            <div class="meta"><span class="mono">Deep Learning &middot; Vision</span><span class="mono">Dec 2026</span></div>
+            <div class="body">
+              <p>PyTorch transfer-learning benchmark on the PlantVillage dataset (54,303 images across 38 classes, 70/15/15 stratified split), trained with AMP fp16 on a local NVIDIA RTX 4060 Laptop GPU (38m 30s). A two-stage fine-tuned MobileNetV2 achieved 99.58% test accuracy (0.9936 macro F1), outperforming a 98.38% baseline CNN (0.9767 macro F1).</p>
+              <ul class="chips"><li>PyTorch</li><li>MobileNetV2</li><li>Transfer Learning</li><li>CUDA</li><li>AMP fp16</li><li>Computer Vision</li></ul>
+            </div>
+          </article>
+
+          <article class="work-item" data-cat="embedded software">
+            <span class="mono idx">04</span>
+            <h3>Breaking Into IoT</h3>
+            <div class="meta"><span class="mono">Workshop &middot; Web</span><span class="mono">Dec 2026</span></div>
+            <div class="body">
+              <p>Companion web portal and hands-on lab curriculum for the 3-hour "Breaking Into IoT" hardware workshop co-conducted with Assistant Professor Sajid Hussain at the 3rd IEEE HITE 2026 in the UCP Robotics Lab.</p>
+              <ul class="chips"><li>IoT Hardware</li><li>ESP32</li><li>Static Web</li><li>IEEE HITE 2026</li></ul>
+              <div class="work-links"><a href="https://iotworkshop.space/" target="_blank" rel="noopener">Visit iotworkshop.space &#8599;</a></div>
+            </div>
+          </article>
+
+          <article class="work-item" data-cat="software">
+            <span class="mono idx">05</span>
+            <h3>Enterprise CRM</h3>
+            <div class="meta"><span class="mono">Web &middot; Enterprise</span><span class="mono">Nov &ndash; Dec 2025</span></div>
+            <div class="body">
+              <p>Company profiles, user reviews, role-based access control and the "Assigned To" task module built at Karma Software Solutions from database to browser. Angular communicates with ASP.NET Core services over REST endpoints with payload validation and token security, backed by automated REST unit tests and deployment documentation.</p>
+              <ul class="chips"><li>Angular</li><li>ASP.NET Core</li><li>C#</li><li>SQL Server</li><li>REST</li><li>RBAC</li></ul>
+            </div>
+          </article>
+
+          <article class="work-item" data-cat="software">
+            <span class="mono idx">06</span>
+            <h3>ZDF Dual Subtitles</h3>
+            <div class="meta"><span class="mono">Browser Extension</span><span class="mono">Dec 2026</span></div>
+            <div class="body">
+              <p>A Manifest V3 browser extension built for German immersion on zdf.de and ZDFneo. Intercepts WebVTT and TTML subtitle streams from document start and renders a live English translation bar beneath native German captions.</p>
+              <ul class="chips"><li>JavaScript</li><li>Manifest V3</li><li>WebVTT</li><li>TTML</li></ul>
+            </div>
+          </article>
+
+          <article class="work-item" data-cat="software">
+            <span class="mono idx">07</span>
+            <h3>Seekho Official</h3>
+            <div class="meta"><span class="mono">Education &middot; Static Web</span><span class="mono">2026</span></div>
+            <div class="body">
+              <p>Educational Urdu YouTube channel and companion static study website organized by class and category tabs, hosting written khulasa summaries, structured playlists and downloadable PDF study bundles for Class 11 and Class 12 students.</p>
+              <ul class="chips"><li>Static Web</li><li>GitHub Pages</li><li>YouTube</li><li>EdTech</li></ul>
+              <div class="work-links"><a href="https://www.youtube.com/@seekhoofficial" target="_blank" rel="noopener">YouTube @seekhoofficial &#8599;</a></div>
+            </div>
+          </article>
+        </div>
+
+        <div class="sub-cta">
+          <div>
+            <h2>Looking for the academic side?</h2>
+            <p>See manuscripts, LLM security benchmarks, teaching and coursework.</p>
+          </div>
+          <a class="big-pill" style="margin-top:0" href="../research/">View Research <span aria-hidden="true">&rarr;</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="bigname" aria-hidden="true"><div class="track"><div class="group">
+    <span>Awais Tariq</span><span>Software &amp; embedded engineer</span>
+  </div></div></div>
+  <footer>
+    <div class="in">
+      <span>&copy; 2026 Muhammad Awais Tariq &middot; awaiss.com &middot; Lahore <span id="clock2">--:--</span> PKT</span>
+      <a href="#top">Back to top &uarr;</a>
+    </div>
+  </footer>
+</div>
+
+<div class="chat" aria-hidden="true">
+  <div class="bubble" id="bubble"></div>
+  <a href="../#contact" tabindex="-1"><img src="../assets/avatar.jpg" alt="" width="48" height="48"></a>
+</div>
+<div id="menu" hidden role="dialog" aria-modal="true" aria-label="Site menu">
+  <div class="in">
+    <div class="bar-row">
+      <span class="brand">Awais</span>
+      <span class="actions">
+        <button class="icon-btn theme-toggle" type="button" aria-label="Switch colour theme"></button>
+        <button class="menu-btn" id="menuClose" type="button">Close</button>
+      </span>
+    </div>
+    <ol class="list">
+      <li><a href="../">Home</a></li>
+      <li><a href="../projects/" aria-current="page">Projects</a></li>
+      <li><a href="../research/">Research</a></li>
+      <li><a href="../experience/">Experience</a></li>
+      <li><a href="../#contact">Contact</a></li>
+    </ol>
+    <div class="foot">
+      <p>Muhammad Awais Tariq is a research associate and software engineer in Lahore, Pakistan, working across cyber-physical systems, edge ML, AI security and full-stack software. BS Computer Science, University of Central Punjab.</p>
+      <p><a href="https://www.linkedin.com/in/1awaistariq" target="_blank" rel="noopener">LinkedIn &#8599;</a> &nbsp;&middot;&nbsp; <a href="https://github.com/awaistariqofficial" target="_blank" rel="noopener">GitHub &#8599;</a> &nbsp;&middot;&nbsp; <a href="https://iotworkshop.space/" target="_blank" rel="noopener">IoT Workshop &#8599;</a></p>
+    </div>
+  </div>
+</div>
+
+<script src="../assets/main.js"></script>
+</body>
+</html>
